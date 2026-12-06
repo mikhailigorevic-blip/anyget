@@ -32,7 +32,7 @@ Source: "..\dist\anyget.exe"; DestDir: "{app}"; Flags: ignoreversion
 [Registry]
 ; PATH — в пользовательскую ветку HKCU, установка без прав администратора
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; \
-    Check: NeedsAddPath(ExpandConstant('{app}')); Tasks: addpath; Data: "{olddata};{app}"; \
+    Check: NeedsAddPath(ExpandConstant('{app}')); Tasks: addpath; ValueData: "{olddata};{app}"; \
     Flags: preservestringtype
 
 [Messages]
