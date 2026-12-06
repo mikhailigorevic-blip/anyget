@@ -32,7 +32,7 @@ Early experiment: CLI skeleton, two backends (`yt-dlp`, `kineripper`). The verif
 **Recommended: platform installer** — download from [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), double-click, done. `anyget` ends up in your PATH:
 
 - **Windows**: `anyget-setup-v*-windows-x86_64.exe` — Next → Next → Finish (check "Add to PATH"); open a **new** terminal afterwards
-- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — double-click; unsigned, so if macOS shows *"Apple could not verify…"*: right-click the `.pkg` → *Open*, or run `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg` once. Installs to `/usr/local/bin` (admin password asked once)
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — double-click; unsigned, so if macOS shows *"Apple could not verify…"*: right-click the `.pkg` → *Open*, or run `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg` once. Installs to `/usr/local/bin` (admin password asked once). **Note:** anyget is a terminal tool — expect no icon in /Applications or Launchpad; open *Terminal* and type `anyget doctor`.
 - **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` or `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
 
 **Raw single binary** (portable, no installer, no Python required):
@@ -105,7 +105,7 @@ anyget doctor                                # что установлено, ч
 **Рекомендуется: установщик для вашей системы** — скачай со страницы [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), двойной клик — и всё. `anyget` оказывается в PATH:
 
 - **Windows**: `anyget-setup-v*-windows-x86_64.exe` — «Далее» → «Далее» → «Готово» (отметь «Add to PATH»); после установки открой **новый** терминал
-- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — двойной клик; сборка не подписана, и если macOS выдаст «Apple не удалось подтвердить…»: правый клик по `.pkg` → «Открыть», либо один раз выполнить `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg`. Ставится в `/usr/local/bin` (один раз спросит пароль администратора)
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — двойной клик; сборка не подписана, и если macOS выдаст «Apple не удалось подтвердить…»: правый клик по `.pkg` → «Открыть», либо один раз выполнить `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg`. Ставится в `/usr/local/bin` (один раз спросит пароль администратора). **Важно:** anyget — терминальный инструмент: иконки в «Программах» и Launchpad не будет; открой «Терминал» и набери `anyget doctor`.
 - **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` или `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
 
 **Голый бинарник** (портативный вариант без установщика, Python не нужен):
