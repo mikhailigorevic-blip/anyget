@@ -29,7 +29,20 @@ Early experiment: CLI skeleton, two backends (`yt-dlp`, `kineripper`). The verif
 
 ## Install
 
-**Recommended: pipx** (isolated environment, binary on PATH, works on macOS / Linux / Windows):
+**Simplest: single binary** — no Python required. Download from [Releases](https://github.com/mikhailigorevic-blip/anyget/releases):
+
+```bash
+# macOS (Apple Silicon): download anyget-v*-macos-arm64, then:
+chmod +x anyget-v*-macos-arm64
+xattr -d com.apple.quarantine anyget-v*-macos-arm64   # unsigned build — see MANIFEST.md
+./anyget-v*-macos-arm64 doctor
+
+# Linux: chmod +x the downloaded file and run it
+# Windows: download anyget-v*-windows-x86_64.exe and run it
+```
+Each binary ships with a `.sha256` checksum file.
+
+**From source: pipx** (isolated environment, binary on PATH, works on macOS / Linux / Windows):
 
 ```bash
 # get pipx once:
@@ -83,7 +96,20 @@ anyget doctor                                # что установлено, ч
 
 ## Установка
 
-**Рекомендуется: pipx** (изолированное окружение, команда в PATH, работает на macOS / Linux / Windows):
+**Проще всего: один бинарник** — Python не нужен. Скачай со страницы [Releases](https://github.com/mikhailigorevic-blip/anyget/releases):
+
+```bash
+# macOS (Apple Silicon): скачай anyget-v*-macos-arm64, затем:
+chmod +x anyget-v*-macos-arm64
+xattr -d com.apple.quarantine anyget-v*-macos-arm64   # сборка не подписана — см. MANIFEST.md
+./anyget-v*-macos-arm64 doctor
+
+# Linux: chmod +x скачанный файл и запусти
+# Windows: скачай anyget-v*-windows-x86_64.exe и запусти
+```
+К каждому бинарнику приложен файл контрольной суммы `.sha256`.
+
+**Из исходников: pipx** (изолированное окружение, команда в PATH, работает на macOS / Linux / Windows):
 
 ```bash
 # поставить pipx один раз:
