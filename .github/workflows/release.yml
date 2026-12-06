@@ -1,6 +1,6 @@
 name: build-release-assets
 
-# Сборка однофайловых бинарников под все платформы при публикации релиза.
+# Сборка бинарников и установщиков под все платформы при публикации релиза.
 # Инфраструктура — рантаймы GitHub Actions (бесплатно для публичных репозиториев):
 # своей инфраструктуры нет и не планируется.
 
@@ -41,14 +41,46 @@ jobs:
           python -m pip install --quiet pyinstaller
           pyinstaller --clean --noconfirm anyget.spec
 
-      - name: Rename and checksum
+      - name: Rename raw binary
         shell: bash
         run: |
           cd dist
           if [[ "${{ matrix.os }}" == windows-* ]]; then BIN="anyget.exe"; else BIN="anyget"; fi
-          TARGET="anyget-${RELEASE_TAG}-${{ matrix.platform }}${BIN#anyget}"
-          mv "$BIN" "$TARGET"
-          python -c "import hashlib,sys,pathlib; p=pathlib.Path(sys.argv[1]); d=hashlib.sha256(p.read_bytes()).hexdigest(); pathlib.Path(p.name + '.sha256').write_text(d + '  ' + p.name + '\n', encoding='utf-8'); print(d, p.name)" "$TARGET"
+          mv "$BIN" "anyget-${RELEASE_TAG}-${{ matrix.platform }}${BIN#anyget}"
+
+      - name: Package installer (macOS .pkg)
+        if: startsWith(matrix.os, 'macos')
+        shell: bash
+        run: bash packaging/make-pkg.sh "${RELEASE_TAG#v}"
+
+      - name: Package installer (Linux .deb)
+        if: startsWith(matrix.os, 'ubuntu')
+        shell: bash
+        run: |
+          if [[ "${{ matrix.platform }}" == "linux-x86_64" ]]; then ARCH="amd64"; else ARCH="arm64"; fi
+          bash packaging/make-deb.sh "${RELEASE_TAG#v}" "$ARCH"
+
+      - name: Package installer (Windows Inno Setup)
+        if: startsWith(matrix.os, 'windows')
+        shell: bash
+        run: |
+          choco install --quiet --no-progress innosetup
+          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          "$ISCC" "/DANYGET_VERSION=${RELEASE_TAG#v}" packaging/anyget.iss
+
+      - name: Checksum all artifacts
+        shell: bash
+        run: |
+          cd dist
+          python - <<'EOF'
+          import hashlib, pathlib
+          for p in sorted(pathlib.Path(".").iterdir()):
+              if p.is_file() and not p.name.endswith(".sha256"):
+                  digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                  p.with_name(p.name + ".sha256").write_text(
+                      f"{digest}  {p.name}\n", encoding="utf-8")
+                  print(digest, p.name)
+          EOF
 
       - name: Upload to release
         shell: bash

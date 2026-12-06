@@ -29,7 +29,13 @@ Early experiment: CLI skeleton, two backends (`yt-dlp`, `kineripper`). The verif
 
 ## Install
 
-**Simplest: single binary** — no Python required. Download from [Releases](https://github.com/mikhailigorevic-blip/anyget/releases):
+**Recommended: platform installer** — download from [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), double-click, done. `anyget` ends up in your PATH:
+
+- **Windows**: `anyget-setup-v*-windows-x86_64.exe` — Next → Next → Finish (check "Add to PATH"); open a **new** terminal afterwards
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — double-click; unsigned, so if Gatekeeper complains: right-click the `.pkg` → *Open*. Installs to `/usr/local/bin` (admin password asked once)
+- **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` or `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
+
+**Raw single binary** (portable, no installer, no Python required):
 
 ```bash
 # macOS (Apple Silicon): download anyget-v*-macos-arm64, then:
@@ -40,7 +46,7 @@ xattr -d com.apple.quarantine anyget-v*-macos-arm64   # unsigned build — see M
 # Linux: chmod +x the downloaded file and run it
 # Windows: download anyget-v*-windows-x86_64.exe and run it
 ```
-Each binary ships with a `.sha256` checksum file.
+Every release artifact ships with a `.sha256` checksum file.
 
 **From source: pipx** (isolated environment, binary on PATH, works on macOS / Linux / Windows):
 
@@ -96,7 +102,13 @@ anyget doctor                                # что установлено, ч
 
 ## Установка
 
-**Проще всего: один бинарник** — Python не нужен. Скачай со страницы [Releases](https://github.com/mikhailigorevic-blip/anyget/releases):
+**Рекомендуется: установщик для вашей системы** — скачай со страницы [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), двойной клик — и всё. `anyget` оказывается в PATH:
+
+- **Windows**: `anyget-setup-v*-windows-x86_64.exe` — «Далее» → «Далее» → «Готово» (отметь «Add to PATH»); после установки открой **новый** терминал
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — двойной клик; сборка не подписана, и если Gatekeeper возразит: правый клик по `.pkg` → «Открыть». Ставится в `/usr/local/bin` (один раз спросит пароль администратора)
+- **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` или `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
+
+**Голый бинарник** (портативный вариант без установщика, Python не нужен):
 
 ```bash
 # macOS (Apple Silicon): скачай anyget-v*-macos-arm64, затем:
@@ -107,7 +119,7 @@ xattr -d com.apple.quarantine anyget-v*-macos-arm64   # сборка не под
 # Linux: chmod +x скачанный файл и запусти
 # Windows: скачай anyget-v*-windows-x86_64.exe и запусти
 ```
-К каждому бинарнику приложен файл контрольной суммы `.sha256`.
+К каждому артефакту релиза приложен файл контрольной суммы `.sha256`.
 
 **Из исходников: pipx** (изолированное окружение, команда в PATH, работает на macOS / Linux / Windows):
 

@@ -21,7 +21,7 @@ anyget **не распространяет** бекенды в этом рели
 
 `anyget doctor` покажет, что из этого уже есть в системе и чего не хватает.
 
-## 3. Однофайловые бинарники (с v0.2.0)
+## 3. Бинарники и установщики
 
 Сборки из раздела [Releases](https://github.com/mikhailigorevic-blip/anyget/releases) — один исполняемый файл на платформу (macOS arm64, Linux x86_64/arm64, Windows x86_64). Внутри каждого:
 
@@ -30,6 +30,16 @@ anyget **не распространяет** бекенды в этом рели
 | Интерпретатор CPython 3.12 | PSF License |
 | Код anyget + JSON-реестр бекендов | MIT |
 | Загрузчик PyInstaller | GPL (с исключением для бинарников) |
+
+Сборки из раздела [Releases](https://github.com/mikhailigorevic-blip/anyget/releases) — по два формата на платформу: **голый бинарник** и **установщик** (с v0.3.0):
+
+| Установщик | Инструмент | Что делает с системой |
+|---|---|---|
+| `anyget-setup-v*-macos-arm64.pkg` | Apple `pkgbuild` | кладёт бинарник в `/usr/local/bin/anyget` |
+| `anyget-setup-v*-windows-x86_64.exe` | Inno Setup | `%LocalAppData%\Programs\anyget\`, опционально дописывает папку в PATH пользователя (галочка в мастере) |
+| `anyget_*_amd64.deb` / `anyget_*_arm64.deb` | `dpkg-deb` | `/usr/bin/anyget` |
+
+Установщики не подписаны (см. ниже) и ничего, кроме перечисленного, не трогают: ни реестра сверх PATH, ни автозапуска, ни настроек браузера.
 
 Собираются автоматически GitHub Actions'ом при публикации релиза — из открытого репозитория, рецепт сборки в `.github/workflows/release.yml`. Рядом с каждым бинарником — файл `.sha256`.
 
