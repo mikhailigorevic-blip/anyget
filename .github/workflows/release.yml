@@ -41,13 +41,6 @@ jobs:
           python -m pip install --quiet pyinstaller
           pyinstaller --clean --noconfirm anyget.spec
 
-      - name: Rename raw binary
-        shell: bash
-        run: |
-          cd dist
-          if [[ "${{ matrix.os }}" == windows-* ]]; then BIN="anyget.exe"; else BIN="anyget"; fi
-          mv "$BIN" "anyget-${RELEASE_TAG}-${{ matrix.platform }}${BIN#anyget}"
-
       - name: Package installer (macOS .pkg)
         if: startsWith(matrix.os, 'macos')
         shell: bash
@@ -67,6 +60,13 @@ jobs:
           choco install --quiet --no-progress innosetup
           ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           "$ISCC" "/DANYGET_VERSION=${RELEASE_TAG#v}" packaging/anyget.iss
+
+      - name: Rename raw binary (после упаковки — установщики берут dist/anyget)
+        shell: bash
+        run: |
+          cd dist
+          if [[ "${{ matrix.os }}" == windows-* ]]; then BIN="anyget.exe"; else BIN="anyget"; fi
+          mv "$BIN" "anyget-${RELEASE_TAG}-${{ matrix.platform }}${BIN#anyget}"
 
       - name: Checksum all artifacts
         shell: bash
