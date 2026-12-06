@@ -14,8 +14,8 @@ AppPublisherURL=https://github.com/mikhailigorevic-blip/anyget
 AppSupportURL=https://github.com/mikhailigorevic-blip/anyget/issues
 DefaultDirName={autopf}\anyget
 DisableProgramGroupPage=yes
-LicenseFile=LICENSE
-OutputDir=dist
+LicenseFile=..\LICENSE
+OutputDir=..\dist
 OutputBaseFilename=anyget-setup-{#ANYGET_VERSION}-windows-x86_64
 Compression=lzma2
 SolidCompression=yes
@@ -27,7 +27,7 @@ PrivilegesRequired=lowest
 Name: "addpath"; Description: "Add anyget to PATH (recommended)"; Flags: unchecked
 
 [Files]
-Source: "dist\anyget.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\anyget.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 ; PATH — в пользовательскую ветку HKCU, установка без прав администратора

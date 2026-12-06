@@ -57,9 +57,10 @@ jobs:
         if: startsWith(matrix.os, 'windows')
         shell: bash
         run: |
-          choco install --quiet --no-progress innosetup
-          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
-          "$ISCC" "/DANYGET_VERSION=${RELEASE_TAG#v}" packaging/anyget.iss
+          choco install --quiet --no-progress innosetup || true   # может быть предустановлен — не ошибка
+          # MSYS_NO_PATHCONV: не давать git-bash конвертировать /D-флаг в путь
+          MSYS_NO_PATHCONV=1 "C:/Program Files (x86)/Inno Setup 6/ISCC.exe" \
+            "/DANYGET_VERSION=${RELEASE_TAG#v}" packaging/anyget.iss
 
       - name: Rename raw binary (после упаковки — установщики берут dist/anyget)
         shell: bash
