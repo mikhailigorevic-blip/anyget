@@ -1,0 +1,12 @@
+{
+  "name": "yt-dlp",
+  "description": "Universal downloader for 1800+ sites: video, audio, playlists, subtitles. The industry default.",
+  "binary": "yt-dlp",
+  "install_hint": "pipx install yt-dlp | brew install yt-dlp | winget install yt-dlp.yt-dlp",
+  "source": "https://github.com/yt-dlp/yt-dlp",
+  "license": "Unlicense",
+  "match_domains": [],
+  "match_media": ["video", "audio"],
+  "supports": ["playlists", "subtitles", "format-selection", "chapters", "cookies"],
+  "args_template": ["-o", "{out}/%(title)s [%(id)s].%(ext)s", "{url}"]
+}

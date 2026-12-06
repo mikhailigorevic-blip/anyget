@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyget"
+version = "0.1.0"
+description = "One entry, many downloaders: a local orchestrator that routes a link to the best suited open-source download tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "mikhailigorevic-blip" }]
+keywords = ["downloader", "orchestrator", "yt-dlp", "kinescope", "router"]
+
+[project.scripts]
+anyget = "anyget.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["anyget*"]
+
+[tool.setuptools.package-data]
+"anyget.backends" = ["*.json"]

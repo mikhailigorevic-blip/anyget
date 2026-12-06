@@ -1,0 +1,12 @@
+{
+  "name": "kineripper",
+  "description": "Multi-part Kinescope downloader for online-course platforms (GetCourse etc.): fixes rips where audio is longer than video.",
+  "binary": "kineripper",
+  "install_hint": "https://github.com/mikhailigorevic-blip/kineripper",
+  "source": "https://github.com/mikhailigorevic-blip/kineripper",
+  "license": "MIT",
+  "match_domains": ["kinescope.io", "kinescope.ru"],
+  "match_media": ["video"],
+  "supports": ["multipart", "clearkey", "byte-range-check", "session-cookies"],
+  "args_template": ["--url", "{url}", "--out", "{out}"]
+}
