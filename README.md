@@ -29,14 +29,31 @@ Early experiment: CLI skeleton, two backends (`yt-dlp`, `kineripper`). The verif
 
 ## Install
 
-Requires Python 3.10+:
+**Recommended: pipx** (isolated environment, binary on PATH, works on macOS / Linux / Windows):
+
+```bash
+# get pipx once:
+brew install pipx            # macOS
+sudo apt install pipx        # Debian/Ubuntu
+py -m pip install --user pipx   # Windows (Python from python.org)
+
+# then install anyget straight from GitHub — no clone needed:
+pipx install git+https://github.com/mikhailigorevic-blip/anyget.git
+anyget doctor
+```
+
+**Fallback: plain venv** (nothing but Python 3.10+ required):
 
 ```bash
 git clone https://github.com/mikhailigorevic-blip/anyget.git
 cd anyget
-pip install .
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m pip install .
 anyget doctor
 ```
+
+> **Honest note:** this still assumes a Python-capable machine. Truly simple, single-binary builds (download → double-click, no Python at all) are on the roadmap — see [MANIFEST.md](MANIFEST.md). Until then, the instructions above are the least painful universal path we can honestly offer.
 
 </td>
 <td width="50%" valign="top">
@@ -66,14 +83,31 @@ anyget doctor                                # что установлено, ч
 
 ## Установка
 
-Нужен Python 3.10+:
+**Рекомендуется: pipx** (изолированное окружение, команда в PATH, работает на macOS / Linux / Windows):
+
+```bash
+# поставить pipx один раз:
+brew install pipx            # macOS
+sudo apt install pipx        # Debian/Ubuntu
+py -m pip install --user pipx   # Windows (Python с python.org)
+
+# затем установить anyget прямо с GitHub — клонировать не нужно:
+pipx install git+https://github.com/mikhailigorevic-blip/anyget.git
+anyget doctor
+```
+
+**Запасной путь: обычный venv** (нужен только Python 3.10+):
 
 ```bash
 git clone https://github.com/mikhailigorevic-blip/anyget.git
 cd anyget
-pip install .
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m pip install .
 anyget doctor
 ```
+
+> **Честная оговорка:** пока предполагается машина с Python. По-настоящему простые сборки одним бинарником (скачал → двойной клик, без Python вообще) — в планах, см. [MANIFEST.md](MANIFEST.md). До тех пор инструкции выше — наименее болезненный универсальный путь, который мы можем честно обещать.
 
 </td>
 </tr>
