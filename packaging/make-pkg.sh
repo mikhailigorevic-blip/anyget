@@ -42,6 +42,7 @@ PLIST
 
 pkgbuild \
   --root "$STAGE" \
+  --component-plist "$(dirname "$0")/components.plist" \
   --identifier "com.github.mikhailigorevic-blip.anyget" \
   --version "$VERSION" \
   --install-location "/" \

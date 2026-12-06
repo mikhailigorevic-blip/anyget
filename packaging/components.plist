@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+<dict>
+  <!-- Запрещаем PackageKit relocation: если бандл anyget.app уже существует
+       где-то в системе (например, в сборочном каталоге разработчика),
+       установщик не должен "обновлять" ту копию вместо /Applications. -->
+  <key>RootRelativeBundlePath</key>
+  <string>Applications/anyget.app</string>
+  <key>BundleIsRelocatable</key>
+  <false/>
+  <key>BundleHasStrictIdentifier</key>
+  <true/>
+  <key>BundleIsVersionChecked</key>
+  <false/>
+  <key>BundleOverwriteAction</key>
+  <string>upgrade</string>
+</dict>
+</array>
+</plist>
