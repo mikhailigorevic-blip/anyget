@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anyget"
-version = "0.3.0"
+version = "0.4.0"
 description = "One entry, many downloaders: a local orchestrator that routes a link to the best suited open-source download tool"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anyget</title>
+<style>
+  :root {
+    --bg: #10141a; --panel: #1a212b; --line: #2a3441;
+    --text: #e6edf3; --dim: #8b98a5; --accent: #4da3ff; --ok: #3fb950; --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h1 .v { color: var(--dim); font-weight: 400; font-size: 14px; }
+  .sub { color: var(--dim); margin: 0 0 28px; }
+  .row { display: flex; gap: 10px; }
+  input[type=url] {
+    flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font-size: 15px; outline: none;
+  }
+  input[type=url]:focus { border-color: var(--accent); }
+  button {
+    padding: 12px 18px; border-radius: 10px; border: 0; cursor: pointer;
+    background: var(--accent); color: #08131f; font-weight: 600; font-size: 14px;
+  }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:disabled { opacity: .45; cursor: default; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin-top: 18px;
+  }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+             color: var(--dim); margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 6px 8px 6px 0; text-align: left; vertical-align: top; }
+  th { color: var(--dim); font-weight: 500; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; }
+  .pill.ok { background: rgba(63,185,80,.15); color: var(--ok); }
+  .pill.miss { background: rgba(248,81,73,.15); color: var(--bad); }
+  .pill.run { background: rgba(77,163,255,.15); color: var(--accent); }
+  .dim { color: var(--dim); }
+  .reasons { color: var(--dim); font-size: 13px; }
+  pre {
+    background: #0b0e13; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap;
+    max-height: 180px; margin: 8px 0 0;
+  }
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+                margin-right: 6px; background: var(--dim); }
+  .status-dot.done { background: var(--ok); }
+  .status-dot.failed { background: var(--bad); }
+  .status-dot.running { background: var(--accent); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .err { color: var(--bad); min-height: 22px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>anyget <span class="v" id="ver"></span></h1>
+  <p class="sub">Один вход — много загрузчиков. Вставь ссылку, дальше он сам.</p>
+
+  <div class="row">
+    <input id="url" type="url" placeholder="https://… — ссылка на видео, страницу, что угодно" autofocus>
+    <button id="plan-btn" class="ghost">План</button>
+    <button id="get-btn">Скачать</button>
+  </div>
+  <div class="err" id="err"></div>
+
+  <div class="card" id="plan-card" hidden>
+    <h2>План маршрутизации</h2>
+    <div id="plan"></div>
+  </div>
+
+  <div class="card" id="jobs-card" hidden>
+    <h2>Задания → <span class="dim" id="outdir"></span></h2>
+    <div id="jobs"></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let pollTimer = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g,
+    c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function call(path, opts) {
+  const res = await fetch(path, opts);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body;
+}
+
+async function showPlan() {
+  const url = $("url").value.trim();
+  $("err").textContent = "";
+  if (!url) return;
+  try {
+    const data = await call("/api/plan?url=" + encodeURIComponent(url));
+    const rows = data.plan.map(e => `
+      <tr>
+        <td><span class="pill ${e.available ? "ok" : "miss"}">${e.available ? "готов" : "не установлен"}</span></td>
+        <td><b>${esc(e.backend)}</b></td>
+        <td class="dim">${e.rank} · ${e.score}</td>
+        <td class="reasons">${esc(e.reasons.join("; "))}</td>
+      </tr>`).join("");
+    $("plan").innerHTML = `<table>
+      <tr><th></th><th>инструмент</th><th>вес</th><th>почему</th></tr>${rows}</table>
+      <p class="dim" style="margin:10px 0 0">разбор: ${esc(data.probe.host || "?")}
+      ${data.probe.media_hints.length ? " · намёки: " + esc(data.probe.media_hints.join(", ")) : ""}</p>`;
+    $("plan-card").hidden = false;
+  } catch (e) { $("err").textContent = e.message; }
+}
+
+async function startGet() {
+  const url = $("url").value.trim();
+  $("err").textContent = "";
+  if (!url) return;
+  try {
+    await call("/api/get", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({url})
+    });
+    $("jobs-card").hidden = false;
+    await refreshJobs();
+    startPolling();
+  } catch (e) { $("err").textContent = e.message; }
+}
+
+async function refreshJobs() {
+  const data = await call("/api/jobs");
+  if (!data.jobs.length) return;
+  $("outdir").textContent = data.jobs[0].out;
+  $("jobs").innerHTML = data.jobs.map(j => `
+    <div style="margin-bottom:14px">
+      <div>
+        <span class="status-dot ${j.status}"></span>
+        <b>${esc(j.backend)}</b>
+        <span class="pill run" style="margin-left:6px">${j.status === "running" ? "качает" :
+          j.status === "done" ? "готово" : "ошибка " + j.returncode}</span>
+        <span class="dim" style="margin-left:6px">${esc(j.url)}</span>
+      </div>
+      ${j.log_tail ? `<pre>${esc(j.log_tail)}</pre>` : ""}
+    </div>`).join("");
+  if (!data.jobs.some(j => j.status === "running")) stopPolling();
+}
+
+function startPolling() {
+  stopPolling();
+  pollTimer = setInterval(refreshJobs, 2000);
+}
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+$("plan-btn").onclick = showPlan;
+$("get-btn").onclick = startGet;
+$("url").addEventListener("keydown", e => { if (e.key === "Enter") startGet(); });
+refreshJobs().then(() => { if ($("jobs").innerHTML) $("jobs-card").hidden = false; }).catch(() => {});
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@ from anyget.planner import plan, pick
 from anyget.probe import probe_url
 from anyget.registry import load_backends
 from anyget.runner import availability, backend_version, run
+# на верхнем уровне: ленивый импорт PyInstaller не находит и не пакует модуль
+from anyget.ui import serve
 
 
 def _print_plan(entries, probe, as_json: bool = False) -> None:
@@ -108,6 +110,11 @@ def cmd_backends(args) -> int:
     return 0
 
 
+def cmd_ui(args) -> int:
+    serve(port=args.port, open_browser=not args.no_browser)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="anyget",
@@ -133,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_backends = sub.add_parser("backends", help="list the backend registry")
     p_backends.set_defaults(func=cmd_backends)
+
+    p_ui = sub.add_parser("ui", help="local web UI: paste a link, download (127.0.0.1)")
+    p_ui.add_argument("--port", type=int, default=7531)
+    p_ui.add_argument("--no-browser", action="store_true", help="do not open the browser")
+    p_ui.set_defaults(func=cmd_ui)
 
     args = parser.parse_args(argv)
     return args.func(args)

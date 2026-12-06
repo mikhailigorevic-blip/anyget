@@ -9,7 +9,7 @@ a = Analysis(
     ['entry.py'],
     pathex=[],
     binaries=[],
-    datas=[('anyget/backends', 'anyget/backends')],
+    datas=[('anyget/backends', 'anyget/backends'), ('anyget/web', 'anyget/web')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

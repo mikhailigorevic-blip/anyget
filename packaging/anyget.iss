@@ -29,6 +29,10 @@ Name: "addpath"; Description: "Add anyget to PATH (recommended)"; Flags: uncheck
 [Files]
 Source: "..\dist\anyget.exe"; DestDir: "{app}"; Flags: ignoreversion
 
+[Icons]
+; ярлык «anyget» в меню Пуск: запускает локальный web-UI
+Name: "{userprograms}\anyget"; Filename: "{app}\anyget.exe"; Parameters: "ui"; Comment: "anyget — one entry, many downloaders"
+
 [Registry]
 ; PATH — в пользовательскую ветку HKCU, установка без прав администратора
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; \

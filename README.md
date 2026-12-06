@@ -14,7 +14,10 @@ A small local orchestrator that sits on top of existing open-source download too
 anyget which "https://…/some/link"   # show the routing plan, download nothing
 anyget get   "https://…/some/link"   # download via the best suited tool
 anyget doctor                         # what's installed, what's missing
+anyget ui                             # local web UI: paste a link, download — opens in your browser
 ```
+
+> The web UI (`anyget ui`) listens on **127.0.0.1 only** — it is invisible from the network. First launch of the packaged binary takes a few seconds (it unpacks itself); subsequent CLI calls are faster.
 
 ## Principles
 
@@ -32,7 +35,7 @@ Early experiment: CLI skeleton, two backends (`yt-dlp`, `kineripper`). The verif
 **Recommended: platform installer** — download from [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), double-click, done. `anyget` ends up in your PATH:
 
 - **Windows**: `anyget-setup-v*-windows-x86_64.exe` — Next → Next → Finish (check "Add to PATH"); open a **new** terminal afterwards
-- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — double-click; unsigned, so if macOS shows *"Apple could not verify…"*: right-click the `.pkg` → *Open*, or run `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg` once. Installs to `/usr/local/bin` (admin password asked once). **Note:** anyget is a terminal tool — expect no icon in /Applications or Launchpad; open *Terminal* and type `anyget doctor`.
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — double-click; unsigned, so if macOS shows *"Apple could not verify…"*: right-click the `.pkg` → *Open*, or run `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg` once. Installs the `anyget` command to `/usr/local/bin` **and a real anyget.app into /Applications** — double-click the icon for the web UI (first launch: right-click → *Open* once). Terminal works too: `anyget ui`.
 - **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` or `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
 
 **Raw single binary** (portable, no installer, no Python required):
@@ -87,7 +90,10 @@ anyget doctor
 anyget which "https://…/какая-то/ссылка"   # показать план маршрутизации, ничего не качая
 anyget get   "https://…/какая-то/ссылка"   # скачать лучшим подходящим инструментом
 anyget doctor                                # что установлено, чего не хватает
+anyget ui                                    # локальный web-UI: вставь ссылку — откроется в браузере
 ```
+
+> Web-UI (`anyget ui`) слушает **только 127.0.0.1** — из сети он не виден. Первый запуск упакованного бинарника занимает несколько секунд (он распаковывает себя); дальше быстрее.
 
 ## Принципы
 
@@ -105,7 +111,7 @@ anyget doctor                                # что установлено, ч
 **Рекомендуется: установщик для вашей системы** — скачай со страницы [Releases](https://github.com/mikhailigorevic-blip/anyget/releases), двойной клик — и всё. `anyget` оказывается в PATH:
 
 - **Windows**: `anyget-setup-v*-windows-x86_64.exe` — «Далее» → «Далее» → «Готово» (отметь «Add to PATH»); после установки открой **новый** терминал
-- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — двойной клик; сборка не подписана, и если macOS выдаст «Apple не удалось подтвердить…»: правый клик по `.pkg` → «Открыть», либо один раз выполнить `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg`. Ставится в `/usr/local/bin` (один раз спросит пароль администратора). **Важно:** anyget — терминальный инструмент: иконки в «Программах» и Launchpad не будет; открой «Терминал» и набери `anyget doctor`.
+- **macOS**: `anyget-setup-v*-macos-arm64.pkg` — двойной клик; сборка не подписана, и если macOS выдаст «Apple не удалось подтвердить…»: правый клик по `.pkg` → «Открыть», либо один раз выполнить `xattr -d com.apple.quarantine ~/Downloads/anyget-setup-*.pkg`. Ставит команду `anyget` в `/usr/local/bin` **и настоящую иконку anyget.app в «Программы»** — двойной клик по иконке открывает web-UI (первый запуск: правый клик → «Открыть»). Терминал тоже работает: `anyget ui`.
 - **Linux (Debian/Ubuntu/Mint)**: `anyget_*_amd64.deb` или `anyget_*_arm64.deb` — `sudo apt install ./anyget_*.deb`
 
 **Голый бинарник** (портативный вариант без установщика, Python не нужен):
